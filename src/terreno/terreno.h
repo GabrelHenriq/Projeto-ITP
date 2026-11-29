@@ -5,6 +5,7 @@ class Terreno {
 
 private:
 
+  int d;
   int largura;
   int profundidade;
   float rugosidade;

@@ -7,10 +7,12 @@ using namespace std;
 
 Terreno::Terreno(int n){
     if (n == 0){
+        d = pow(2, n);
         this->largura = 1;
         this->profundidade = 1;
     } 
     else {
+        d = pow(2, n);
         this->largura = (pow(2, n) + 1);
         this->profundidade = (pow(2, n) + 1);
     }
@@ -26,6 +28,7 @@ Terreno::Terreno(int n){
 }
 
 Terreno::Terreno(){
+    d = 0;
     this->largura = 0;
     this->profundidade = 0;
     this->altitudes = nullptr;
@@ -57,9 +60,59 @@ while (d > 1) {
         dois laços diferentes, coluna começando em d/2, e os pontos calculados sendo d/2 + d
     d = d/2
 }
-
 */
 
+int i = 0;
+int j = 0;
+int i_aux = 0;
+int j_aux = 0;
+
+while(d > 1){
+    i = d/2;
+    j = d/2;
+    // diamond
+    while(i < this->largura or j < this->profundidade){
+        altitudes[i][j] = 1;
+        i_aux = i;
+        j_aux = j;
+        while (i_aux+d < this->largura){
+            i_aux = i_aux + d;
+            if (altitudes[i_aux][j] = 0){
+                altitudes[i_aux][j] = 1; //mudar para ser o valor da altitude
+            }
+        }
+        while (j_aux+d < this->profundidade){
+            j_aux = j_aux + d;
+            if (altitudes[i][j_aux] = 0){
+                altitudes[i][j_aux] = 1; //mudar para ser o valor da altitude
+            }
+        }
+        i = i + d;
+        j = j + d;
+    }
+    // square
+    i = d/2;
+    while (i < this->largura){
+        j = 0;
+        while (j < this->profundidade){
+            altitudes[i][j] = 1; //mudar
+            j = j + d;
+        }
+        i = i + d;
+    }
+    
+    j = d/2;
+    while(j < this->profundidade){
+        i = 0;
+        while (i < this->largura){
+            altitudes[i][j] = 1; //mudar
+            i = i + d;
+        }
+        j = j + d;
+    }
+    
+    d = d/2;
+}
 
 void diamond(){
     int d = 0;
