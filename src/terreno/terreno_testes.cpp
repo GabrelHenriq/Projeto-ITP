@@ -13,6 +13,49 @@ TEST_CASE("Testa a geração aleatória de altitudes") {
   Terreno terreno(2);
   CHECK(terreno.obterLargura() == 5);
   CHECK(terreno.obterProfundidade() == 5);
+  for (int i = 0; i < terreno.obterLargura(); i++){
+    for (int j = 0; j < terreno.obterProfundidade(); j++){
+      CHECK(terreno.obterAltitudePorCoord(i, j) == 0);
+    }
+  }
+}
+
+TEST_CASE("Testa o salvamento de uma matriz em um arquivo") {
+  Terreno terreno(2);
+  bool arq_aberto = terreno.salvarMatriz("matriz.txt");
+  CHECK(arq_aberto);
+
+  std::ifstream arquivo("matriz.txt");
+  CHECK(arquivo.is_open());
+
+  int largura;
+  int profundidade;
+
+  arquivo >> largura >> profundidade;
+
+  int valor;
+  for (int i = 0; i < largura; i++){
+    for (int j = 0; j < profundidade; j++){
+      arquivo >> valor;
+      CHECK(valor == 0);
+    }
+  }
+
+  arquivo.close();
+}
+
+TEST_CASE("Testa a leitura de um terreno salvo como arquivo .txt"){
+  Terreno terreno;
+  bool arq_aberto = terreno.lerMatriz("matriz.txt");
+  CHECK(arq_aberto);
+
+  CHECK(terreno.obterLargura() == 5);
+  CHECK(terreno.obterProfundidade() == 5);
+  for (int i = 0; i < terreno.obterLargura(); i++){
+    for (int j = 0; j < terreno.obterProfundidade(); j++){
+      CHECK(terreno.obterAltitudePorCoord(i, j) == 0);
+    }
+  }
 }
 
 // Você precisará criar testes adicionais para cobrir os métodos privados da classe.
