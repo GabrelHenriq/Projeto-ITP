@@ -11,7 +11,6 @@ TEST_CASE("Testa a criação de um terreno de uma única célula") {
 
 TEST_CASE("Testa a geração aleatória de altitudes") {
   Terreno terreno(2);
-  terreno.diamond_square();
   CHECK(terreno.obterLargura() == 5);
   CHECK(terreno.obterProfundidade() == 5);
   for (int i = 0; i < terreno.obterLargura(); i++){
@@ -23,6 +22,7 @@ TEST_CASE("Testa a geração aleatória de altitudes") {
 
 TEST_CASE("Testa o salvamento de uma matriz em um arquivo") {
   Terreno terreno(2);
+  terreno.diamond_square();
   bool arq_aberto = terreno.salvarMatriz("matriz.txt");
   CHECK(arq_aberto);
 
@@ -38,7 +38,32 @@ TEST_CASE("Testa o salvamento de uma matriz em um arquivo") {
   for (int i = 0; i < largura; i++){
     for (int j = 0; j < profundidade; j++){
       arquivo >> valor;
-      CHECK(valor == 0);
+      CHECK(valor != 0);
+    }
+  }
+
+  arquivo.close();
+}
+
+TEST_CASE("Testa o salvamento de uma matriz 17x17 em um arquivo") {
+  Terreno terreno(4);
+  terreno.diamond_square();
+  bool arq_aberto = terreno.salvarMatriz("matriz17x17.txt");
+  CHECK(arq_aberto);
+
+  std::ifstream arquivo("matriz17x17.txt");
+  CHECK(arquivo.is_open());
+
+  int largura;
+  int profundidade;
+
+  arquivo >> largura >> profundidade;
+
+  int valor;
+  for (int i = 0; i < largura; i++){
+    for (int j = 0; j < profundidade; j++){
+      arquivo >> valor;
+      CHECK(valor != 0);
     }
   }
 
@@ -54,7 +79,7 @@ TEST_CASE("Testa a leitura de um terreno salvo como arquivo .txt"){
   CHECK(terreno.obterProfundidade() == 5);
   for (int i = 0; i < terreno.obterLargura(); i++){
     for (int j = 0; j < terreno.obterProfundidade(); j++){
-      CHECK(terreno.obterAltitudePorCoord(i, j) == 0);
+      CHECK(terreno.obterAltitudePorCoord(i, j) != 0);
     }
   }
 }

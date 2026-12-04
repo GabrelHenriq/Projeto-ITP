@@ -8,8 +8,9 @@ private:
   int d;
   int largura;
   int profundidade;
-  float rugosidade;
   int** altitudes;
+
+  void diamond_square(int rugosidade);
 
 public:
 
@@ -19,7 +20,7 @@ public:
 
   ~Terreno();
 
-  void diamond_square(); // mover para private depois
+  void gerarDiamondSquare();
 
   int obterAltitudePorCoord(int i, int j) const;
 
