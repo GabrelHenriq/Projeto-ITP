@@ -6,6 +6,11 @@
 
 using namespace std;
 
+const int DESL_MAX = 500;
+const int ALT_MAX = 100;
+const int ALT_MIN = -100;
+const double RUGOSIDADE_PADRAO = 0.5;
+
 Terreno::Terreno(int n){
     if (n == 0){
         d = 1;
@@ -43,13 +48,13 @@ void Terreno::diamond_square(int rugosidade){
         return;
     }
 
-    int deslocamento_max;
-    int deslocamento = rand();
+    int deslocamento_max = DESL_MAX;
+    int deslocamento; // rand();
 
-    int e1 = rand();
-    int e2 = rand();
-    int e3 = rand();
-    int e4 = rand();
+    int e1 = (rand() / (double)RAND_MAX) * (ALT_MAX - ALT_MIN) + ALT_MIN;
+    int e2 = (rand() / (double)RAND_MAX) * (ALT_MAX - ALT_MIN) + ALT_MIN;
+    int e3 = (rand() / (double)RAND_MAX) * (ALT_MAX - ALT_MIN) + ALT_MIN;
+    int e4 = (rand() / (double)RAND_MAX) * (ALT_MAX - ALT_MIN) + ALT_MIN;
 
     altitudes[0][0] = e1;
     altitudes[d][0] = e2;
@@ -59,11 +64,11 @@ void Terreno::diamond_square(int rugosidade){
     int i = d/2;
     int j = d/2;
 
-    deslocamento_max = ((e1 + e2 + e3 + e4) / 4);
+    // deslocamento_max = ((e1 + e2 + e3 + e4) / 4);
 
-    if (deslocamento > deslocamento_max){
-        deslocamento = deslocamento_max;
-    }
+    // if (deslocamento > deslocamento_max){
+    //     deslocamento = deslocamento_max;
+    // }
 
     while(d > 1){
         // diamond
@@ -72,7 +77,9 @@ void Terreno::diamond_square(int rugosidade){
                 e1 = altitudes[i - d/2][j - d/2];
                 e2 = altitudes[i + d/2][j - d/2];
                 e3 = altitudes[i - d/2][j + d/2];
-                e4 = altitudes[i + d/2][j + d/2]; 
+                e4 = altitudes[i + d/2][j + d/2];
+                deslocamento = (2.0 * rand() / RAND_MAX - 1) * deslocamento_max; 
+
                 altitudes[i][j] = ((e1 + e2 + e3 + e4) / 4) + deslocamento;
                 j += d;
             }
@@ -140,6 +147,10 @@ void Terreno::diamond_square(int rugosidade){
         deslocamento_max *= rugosidade;
         d = d/2;
     }
+}
+
+void Terreno::gerarDiamondSquare() {
+    diamond_square(RUGOSIDADE_PADRAO);
 }
 
 int Terreno::obterAltitudePorCoord(int i, int j) const{

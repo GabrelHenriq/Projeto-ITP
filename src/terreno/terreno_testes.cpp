@@ -22,7 +22,7 @@ TEST_CASE("Testa a geração aleatória de altitudes") {
 
 TEST_CASE("Testa o salvamento de uma matriz em um arquivo") {
   Terreno terreno(2);
-  terreno.diamond_square();
+  terreno.gerarDiamondSquare();
   bool arq_aberto = terreno.salvarMatriz("matriz.txt");
   CHECK(arq_aberto);
 
@@ -47,7 +47,7 @@ TEST_CASE("Testa o salvamento de uma matriz em um arquivo") {
 
 TEST_CASE("Testa o salvamento de uma matriz 17x17 em um arquivo") {
   Terreno terreno(4);
-  terreno.diamond_square();
+  terreno.gerarDiamondSquare();
   bool arq_aberto = terreno.salvarMatriz("matriz17x17.txt");
   CHECK(arq_aberto);
 
